@@ -1,0 +1,44 @@
+[project]
+name = "incident-radar"
+version = "0.4.0"
+description = "Internal system of record for production incidents."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "sqlmodel>=0.0.22",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    # Depends()/Query() in a default is the FastAPI idiom.
+    "B008",
+    # The str/Enum mixin is deliberate: the members are serialised by value
+    # and compared against plain strings at the boundary.
+    "UP042",
+]
