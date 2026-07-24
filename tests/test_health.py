@@ -1,0 +1,11 @@
+from fastapi.testclient import TestClient
+
+
+def test_health_reports_ok_and_a_version(client: TestClient) -> None:
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ok"
+    assert isinstance(body["version"], str)
+    assert body["version"]
