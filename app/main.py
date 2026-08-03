@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api import health, incidents, services
+from app.api import health, incidents, services, subscribers
 from app.config import settings
 from app.db import create_db_and_tables
 from app.services_layer import DomainError
@@ -39,4 +39,5 @@ async def domain_error_handler(request: Request, exc: DomainError) -> JSONRespon
 
 app.include_router(health.router)
 app.include_router(services.router)
+app.include_router(subscribers.router)
 app.include_router(incidents.router)
