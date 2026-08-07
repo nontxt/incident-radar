@@ -171,16 +171,13 @@ def open_count_for_service(session: Session, service_id: int) -> int:
 
 
 def open_by_severity(session: Session) -> dict[str, int]:
-    """Counts of open incidents per severity, including the zeroes."""
-    counts = {severity.value: 0 for severity in Severity}
+    """Counts of open incidents per severity."""
     rows = session.exec(
         select(Incident.severity, func.count())
         .where(Incident.status == Status.OPEN)
         .group_by(col(Incident.severity))
     ).all()
-    for severity, total in rows:
-        counts[Severity(severity).value] = total
-    return counts
+    return {Severity(severity).value: total for severity, total in rows}
 
 
 def _change_severity(session: Session, incident: Incident, new: Severity, actor: str) -> None:
